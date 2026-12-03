@@ -1,6 +1,7 @@
 """FastAPI backend. Run:  uvicorn app.main:app --reload --port 8000  (from backend/)"""
 from __future__ import annotations
 
+import gc
 import json
 import shutil
 import threading
@@ -31,6 +32,8 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 _state: dict[str, dict] = {}       # run id -> live status while running
 _arts: dict[str, parse.Artwork] = {}
+_render_lock = threading.Lock()
+_MAX_PX = 12_000_000
 _lock = threading.Lock()
 
 
@@ -47,12 +50,17 @@ def _art(rid: str, which="original") -> parse.Artwork:
         f = _dir(rid) / ("artwork.pdf" if which == "original" else "fixed.pdf")
         if not f.exists():
             raise HTTPException(404, "No such artwork")
+        while len(_arts) >= 3:  # keep only the last few artworks in memory (free host has 512 MB)
+            _arts.pop(next(iter(_arts)))
         _arts[key] = parse.load(str(f))
     return _arts[key]
 
 
 def _save(rid: str, report: dict):
-    (_dir(rid) / "report.json").write_text(json.dumps(report, default=str), encoding="utf-8")
+    f = _dir(rid) / "report.json"
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report, default=str), encoding="utf-8")
+    tmp.replace(f)  # atomic: a reader never sees a half-written report
 
 
 def _load(rid: str) -> dict:
@@ -211,9 +219,16 @@ def image(rid: str, dpi: int = 110, layers: str = "print", which: str = "origina
     key = f"img-{which}-{layers}-{dpi}" + (f"-{x0:.0f}-{y0:.0f}-{x1:.0f}-{y1:.0f}" if clip else "") + ".png"
     cache = _dir(rid) / key
     if not cache.exists():
-        art = _art(rid, which)
-        png = art.print_png(dpi, clip) if layers == "print" else art.render_png(dpi, clip)
-        cache.write_bytes(png)
+        with _render_lock:  # one render at a time keeps peak memory low
+            if not cache.exists():
+                art = _art(rid, which)
+                r = clip or art.page.rect
+                px = r.width * r.height * (dpi / 72) ** 2
+                if px > _MAX_PX:  # cap pixel count; the browser scales the image anyway
+                    dpi = int(dpi * (_MAX_PX / px) ** 0.5)
+                png = art.print_png(dpi, clip) if layers == "print" else art.render_png(dpi, clip)
+                cache.write_bytes(png)
+                pymupdf.TOOLS.store_shrink(100)
     return FileResponse(cache, media_type="image/png", headers={"Cache-Control": "max-age=3600"})
 
 
@@ -283,6 +298,9 @@ def _apply_and_recheck(rid: str, edits: list[dict]) -> dict:
     d = _dir(rid)
     before = _load(rid)
     t0 = time.time()
+    _arts.clear()  # free cached artworks first; the free host has 512 MB
+    gc.collect()
+    pymupdf.TOOLS.store_shrink(100)
     res = fixer.apply_fixes(str(d / "artwork.pdf"), edits, str(d / "fixed.pdf"))
     _arts.pop(f"{rid}:fixed", None)
     for k in list(d.glob("img-fixed-*")):

@@ -16,6 +16,8 @@ import io
 import os
 import re
 
+import gc
+
 import numpy as np
 import pymupdf
 from PIL import Image
@@ -30,7 +32,7 @@ FALLBACK = {  # metric-compatible free fonts for common faces
     "bold": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 }
-DIFF_DPI = 100
+DIFF_DPI = 72
 
 
 class FixError(Exception):
@@ -69,7 +71,11 @@ def _hex(color):
 def _render(doc):
     d = parse.print_doc(doc.tobytes())
     pm = d[0].get_pixmap(dpi=DIFF_DPI)
-    return np.frombuffer(pm.samples, np.uint8).reshape(pm.h, pm.w, pm.n)[..., :3].astype(np.int16)
+    arr = np.frombuffer(pm.samples, np.uint8).reshape(pm.h, pm.w, pm.n)[..., :3].astype(np.int16)
+    d.close()
+    gc.collect()
+    pymupdf.TOOLS.store_shrink(100)  # free MuPDF's cache; the free host has 512 MB
+    return arr
 
 
 _SHOW = re.compile(rb"\[(?:[^\]\\]|\\.)*\]\s*TJ|\((?:[^)\\]|\\.)*\)\s*(?:Tj|'|\")|<[0-9A-Fa-f\s]*>\s*(?:Tj|'|\")", re.S)
@@ -116,7 +122,9 @@ def _remove_runs(doc, runs):
         d.update_stream(xs[0], b"".join(out))
         for x in xs[1:]:
             d.update_stream(x, b"")
-        return base - _chars(d)
+        lost = base - _chars(d)
+        d.close()  # free each scratch copy right away (512 MB host)
+        return lost
 
     blocks = [(m.start(), m.end()) for m in _BT.finditer(src)]
     ops_in = lambda a, b: [(a + m.start(), a + m.end()) for m in _SHOW.finditer(src[a:b])]
@@ -301,7 +309,7 @@ def apply_fixes(src_path: str, edits: list[dict], out_path: str) -> dict:
     doc.save(out_path, garbage=3, deflate=True)
     after = _render(doc)
     diff = np.abs(after - before).sum(-1) > 40
-    heat = (before * 0.35 + 165).clip(0, 255)
+    heat = (before.astype(np.float32) * 0.35 + 165).clip(0, 255)
     heat[diff] = [230, 40, 90]
     return {"edits": log, "applied": sum(x["status"] == "applied" for x in log),
             "pixels_changed": int(diff.sum()), "diff_png": _png_b64(heat), "dpi": DIFF_DPI}
