@@ -6,7 +6,7 @@
 
 **Esko AIForge 3 · Problem 2: Packaging Artwork Compliance Checker**
 
-[**Live demo**](https://frontend-three-mu-30.vercel.app) · [Architecture](#architecture) · [Results](#results-on-the-hackathon-sample) · [Run it locally](#run-it)
+[**Live demo**](https://greenlit-check.vercel.app) · [Architecture](#architecture) · [Results](#results-on-the-hackathon-sample) · [Run it locally](#run-it)
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
