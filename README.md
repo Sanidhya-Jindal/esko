@@ -1,76 +1,110 @@
-# Greenlit: is this packaging artwork ready to launch?
+<div align="center">
 
-Esko AIForge 3, Problem 2. Greenlit checks a print-ready packaging PDF against the approved content sheet, the labelling law of the launch market (US FDA 21 CFR 101 or India FSSAI 2020) and a company rulebook. It shows every problem on the pack, with the measured value, the rule it breaks and the sentence that rule comes from. Problems it can fix safely, it fixes in the PDF itself.
+# ✅ Greenlit
 
-**Code measures, AI looks, a person decides.** Only deterministic code checks can fail an artwork. AI checks can at most send a finding to human review, and when two independent AI passes disagree the finding is marked "Can't verify" instead of guessing.
+### Is this packaging artwork ready to print? Greenlit answers in about a minute, and shows its proof.
 
-![Home](docs/screenshots/home.png)
+**Esko AIForge 3 · Problem 2: Packaging Artwork Compliance Checker**
 
-![Workspace](docs/screenshots/workspace.png)
+[**Live demo**](https://frontend-three-mu-30.vercel.app) · [Architecture](#architecture) · [Results](#results-on-the-hackathon-sample) · [Run it locally](#run-it)
 
-## What it does
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?logo=googlegemini&logoColor=white)
+![Test bench](https://img.shields.io/badge/test_bench-10%2F10_caught%2C_0_false_alarms-2F6B3A)
 
-| | |
-|---|---|
-| **Reads the real PDF** | Text runs with font, size, colour and layer. Dieline panels (front/PDP, info panel, flaps). Non-printing layers (cut, crease, dimensions) are filtered out. Hidden text under other artwork, spot inks and barcode bars are found. |
-| **Content sheet diff** | Ingredients, allergens, storage, marketing copy and dietary text are diffed word by word against the approved sheet, with the source cell (e.g. `Content Sheet - US!B26`). |
-| **Nutrition maths** | Calories recomputed from fat, carbohydrate and protein. Every %DV recalculated from FDA Daily Values. Serving size × servings vs. pack size. Internal consistency (sugars ≤ carbohydrate, saturated + trans ≤ total fat). |
-| **Type size in mm** | Glyph ink measured at 1200 dpi: the 1/16 inch minimum, and net-quantity numeral height by PDP area. |
-| **Barcode and prepress** | Bars decoded from the vector drawing, check digit and magnification checked. Coverage map for any unapproved spot ink. Safe area and hidden objects. |
-| **AI visual checks** | Logos, seals and visual claims (vegan mark, organic seal, GMO claim, recycling mark). Gemini looks twice: the whole carton and 200 dpi panel crops. Answers are limited to a fixed list per rule. |
-| **Rulebook compiler** | A company rulebook written in plain language is compiled into executable rules by AI. The server checks that every quoted source sentence appears word for word, and a person approves. |
-| **Review loop** | Confirm, mark as false alarm or accept the risk on each finding; every decision goes to an audit log. Ask the AI a follow-up question about any finding. Printable report. |
-| **Edit on the canvas** | Click any text on the artwork, type the correction, and the PDF is edited in its original font. Every rule is re-checked in about 4 seconds and you see which issues now pass and whether a new one appeared. |
-| **Two launch markets** | Pick United States or India before a check. India uses an FSSAI rulebook (18 rules: veg/non-veg mark, FSSAI licence, importer, country of origin, MRP, batch, dates, allergens, nutrition per 100 g, letter height by panel area), each quoting the regulation word for word. |
-| **3D carton** | The flat dieline folds into the real carton in the browser, with every open issue pinned where it prints. Click a pin to open the issue. |
-| **Fix Agent** | Applies approved text fixes in place, in the original font, size and leading. It removes exactly the old text objects, pixel-compares the page and rolls back any edit that changes pixels outside its box, then re-runs every check. Whatever it cannot fix safely goes to a designer brief with the reason. |
+![Greenlit home](docs/screenshots/home.png)
+
+</div>
+
+## The problem in one paragraph
+
+A food carton carries dozens of legal and brand rules. The net weight must sit on the front panel and be tall enough. The nutrition panel has to add up. Every allergen must be declared, and "No added sugar" is not allowed next to honey. Today a person checks this by hand against a printed proof. One missed line means a reprint of the whole run, or a recall.
+
+## Our answer: code measures, AI looks, a person decides
+
+Most "AI compliance" tools ask a model to read the label and guess. We did the opposite.
+
+- **Anything measurable is checked by code** on the vector PDF itself: text, font size in mm, position on the dieline, colour and ink, nutrition maths, the barcode, and a word-by-word diff against the approved content sheet. These results are exact and repeatable, and only they can fail an artwork.
+- **Gemini only looks at what code cannot judge**, such as logos, seals and visual claims. It looks twice. If both passes agree, the finding goes to **Review** for a person. If they disagree, it is marked **Can't verify** instead of guessing. AI never fails an artwork on its own.
+- **Every finding shows its proof**: a box on the artwork, the measured value, the rule ID and the exact sentence of the regulation (FDA 21 CFR 101, FSSAI 2020 or the brand guide) that it comes from.
+
+![Results](docs/screenshots/results.png)
 
 ## Results on the hackathon sample
 
-- **Verdict: Not ready to launch.** 21 must-fix, 7 need review, 13 pass (8 critical). Code checks take about 1 second; AI checks take 40 to 80 seconds the first time and are cached after.
-- **Fix Agent:** 3 of 4 proposed edits applied (ingredients, allergen statement, dietary sentence), 0 pixels changed outside the edited boxes. The one that does not fit at the original size is sent to the designer brief.
-- **Same carton, India launch:** 19 must-fix, 4 need review, 12 pass. The US pack has no veg mark, FSSAI licence, importer, country of origin, MRP, batch number or per-100 g nutrition.
-- **Error-injection bench:** 10 errors written into the real PDF (storage text, marketing copy, allergen, net quantity, servings, %DV footnote, ingredient order, sugars, saturated fat, calories). **10/10 caught, 0 false alarms.** Reproduce with `python -m app.bench`.
+| | |
+|---|---|
+| **Verdict** | **Not ready to launch.** 21 must fix (8 critical), 7 review, 0 can't verify, 13 passed, out of 41 rules |
+| **Speed** | Code checks take about 1 second. AI checks take 40 to 80 seconds the first time and are cached after |
+| **Fix Agent** | 3 of 4 proposed edits applied in the original font, **0 pixels changed** outside the edited boxes. The 4th needs more room, so it goes to the designer brief |
+| **India launch, same carton** | 19 must fix, 4 review, 12 passed. The US pack has no veg mark, FSSAI licence, importer, origin, MRP, batch or per-100 g nutrition |
+| **Error-injection test bench** | 10 real errors written into the PDF (storage text, marketing copy, allergen, net quantity, servings, %DV footnote, ingredient order, sugars, saturated fat, calories). **10/10 caught, 0 false alarms.** Reproduce with `python -m app.bench` |
 
-![Edit on the canvas](docs/screenshots/canvas-edit.png)
+Planted errors it finds on the sample include: "VEGANS" on a pack with honey, "No added sugar" with cane and coconut sugar, almonds listed as "may contain" although they are an ingredient, honey at 1% on the pack vs 9% on the sheet, wrong %DV maths, and net weight missing from the front panel.
 
-![3D carton with issue pins](docs/screenshots/carton-3d.png)
+## Features
 
-![India launch: FSSAI rulebook](docs/screenshots/india-fssai.png)
+| | |
+|---|---|
+| **Reads the real PDF** | Every text run with font, size, colour and layer. Dieline panels (front, back, sides, flaps). Non-printing layers like cut, crease and dimensions are filtered out. Hidden text under other artwork and unapproved spot inks are found. |
+| **Content sheet diff** | Ingredients, allergens, storage, marketing and dietary text are diffed word by word against the approved Excel sheet, with the source cell (e.g. `Content Sheet - US!B26`). |
+| **Nutrition maths** | Calories recomputed from fat, carbs and protein (4/4/9). Every %DV recalculated from FDA Daily Values. Serving size × servings vs pack size. Sugars ≤ carbs, saturated + trans ≤ total fat. |
+| **Type size in mm** | Glyph ink measured at 1200 dpi: the 1/16 inch minimum, and net-quantity height by front-panel area. |
+| **Barcode and prepress** | Bars decoded from the vector drawing, check digit and magnification checked. Safe area and hidden objects. |
+| **AI visual checks** | Logos, seals and visual claims. Gemini looks at the whole carton and at 200 dpi panel crops, and can only answer from a fixed list per rule. |
+| **Two launch markets** | United States (FDA, 23 rules) or India (FSSAI, 18 rules), plus the brand rulebook (17 rules). Every rule quotes its source word for word. |
+| **Rulebook compiler** | Write a brand rule in plain English and Gemini turns it into an executable rule. The server rejects it unless every quoted source sentence appears word for word, and a person approves it. |
+| **Fix Agent** | Proposes text fixes, and nothing changes until a person approves. It removes exactly the old text objects, writes the new text in the original font, size and leading, pixel-compares the page, rolls back any edit that touches pixels outside its box, then re-runs every check. The rest goes to a downloadable designer brief. |
+| **Edit on the canvas** | Click any text on the artwork, type the correction, and every rule is re-checked in about 4 seconds. |
+| **3D carton** | The flat dieline folds into the real carton in the browser, with each open issue pinned where it prints. |
+| **Review and audit** | Confirm, mark as false alarm or accept the risk on each finding. Ask the AI a follow-up question. Every decision goes to an audit log, and the whole run prints as a report. |
 
-![Fix Agent](docs/screenshots/fix-agent.png)
+<table>
+<tr><td><img src="docs/screenshots/finding.png" alt="Finding with evidence"/><br/><sub><b>Evidence:</b> the box on the artwork, the measured value and the cited rule</sub></td>
+<td><img src="docs/screenshots/carton-3d.png" alt="3D carton"/><br/><sub><b>3D carton:</b> every issue pinned where it prints</sub></td></tr>
+<tr><td><img src="docs/screenshots/fix-agent.png" alt="Fix Agent plan"/><br/><sub><b>Fix Agent:</b> a person approves the plan first</sub></td>
+<td><img src="docs/screenshots/fix-result.png" alt="Fix Agent result"/><br/><sub><b>Verified:</b> 0 pixels moved outside the edits, all checks re-run</sub></td></tr>
+<tr><td><img src="docs/screenshots/rulebooks.png" alt="Rulebooks"/><br/><sub><b>Rulebooks:</b> FDA, FSSAI, brand, and the plain-English compiler</sub></td>
+<td><img src="docs/screenshots/history.png" alt="History"/><br/><sub><b>History:</b> every run kept with its verdict</sub></td></tr>
+</table>
 
 ## Architecture
-
-![Architecture](docs/architecture.png)
 
 ```mermaid
 flowchart LR
   PDF[Artwork PDF] --> P[Parse · PyMuPDF]
   XLSX[Content sheet .xlsx] --> S[Spec · openpyxl]
-  RB[Rulebooks YAML] --> E
-  MD[Plain-language rulebook] --> C[AI compiler + quote check] --> RB
+  RB[Rulebooks YAML<br/>FDA · FSSAI · Brand] --> E
+  MD[Plain-English rulebook] --> C[AI compiler + quote check] --> RB
   P --> E[Code checks · deterministic]
   S --> E
-  P --> A[AI judge · 2 passes]
+  P --> A[AI judge · Gemini, 2 passes]
   E --> V[Verdict + findings with evidence]
   A --> V
   V --> UI[React workspace · review · audit · report]
-  UI --> F[Fix Agent: edit → pixel guard → re-check]
+  UI --> F[Fix Agent: approve → edit → pixel guard → re-check]
   F --> O[Fixed PDF + designer brief]
 ```
 
-## How AI is used (and where it is not)
+![Architecture](docs/architecture.png)
 
-| Task | Who does it | Why |
+## How AI is used, and where it is not
+
+| Task | Done by | Why |
 |---|---|---|
-| Text, numbers, sizes, maths, barcode, inks | Code | Measurable, so it should be exact and repeatable |
-| Logos, seals, visual claims | Gemini, two passes | Needs eyes. Agreement gives "review", disagreement gives "can't verify" |
-| Rulebook → executable rules | Gemini | The output is validated: known check types only, quotes verified word for word, approved by a person |
-| Follow-up questions on a finding | Gemini | Answers come with the finding, the content sheet and a crop of the artwork as context |
-| Text edits in the PDF | Code | The AI never writes to the artwork |
+| Text, numbers, sizes, maths, barcode, inks | Code | Measurable, so it must be exact and repeatable |
+| Logos, seals, visual claims | Gemini, two passes | Needs eyes. Agreement → Review, disagreement → Can't verify |
+| Plain-English rule → executable rule | Gemini | Validated: known check types only, quotes verified word for word, approved by a person |
+| Follow-up questions on a finding | Gemini | Gets the finding, the content sheet and an artwork crop as context |
+| Editing the PDF | Code | The AI never writes to the artwork |
 
-Gemini models are tried in order from `GEMINI_MODELS` with retries; responses are cached in `backend/cache/` by a hash of the prompt and images, so the sample demo runs the same way every time.
+Models: `gemini-3-flash-preview`, falling back to `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` with retries. Responses are cached by a hash of the prompt and images, so the sample demo gives the same answer every time.
+
+## Tech stack
+
+**Backend:** Python, FastAPI, PyMuPDF (PDF parsing, rendering and text edits), openpyxl, zxing-cpp (barcodes), Google Gemini. **Frontend:** React, TypeScript, Vite, Tailwind CSS 4, three.js. **Deploy:** frontend on Vercel, backend in Docker on Render.
 
 ## Run it
 
@@ -119,6 +153,10 @@ docs/            architecture diagram and screenshots
 
 ## API
 
+<details>
+<summary>All endpoints</summary>
+
+
 | Method | Path | |
 |---|---|---|
 | POST | `/api/runs` | multipart `pdf` + `xlsx`, or `sample=true`; `use_ai`; `market` (`US` or `IN`) |
@@ -132,13 +170,17 @@ docs/            architecture diagram and screenshots
 | GET/POST | `/api/rulebooks`, `/api/rulebooks/compile` | rules, compile plain-language rulebook |
 | GET | `/api/bench`, `/api/health` | bench results, health |
 
+
+</details>
+
 ## Limits we know about
 
 - One page per PDF (a flat carton layout). US and India food labelling rules. The India rulebook covers the main FSSAI declarations; Legal Metrology details (MRP format, consumer care) are only checked for presence.
 - The 3D view needs a dieline with four side panels in one row; other shapes stay in the 2D viewer.
 - The Fix Agent edits text only. Letter-spacing (tracking) is not reproduced, and edits that need a font the file does not embed, or more room than the layout has, go to the designer instead.
 - AI findings are advisory by design. Final release decisions are made by a person.
+- The live demo runs on free hosting. The backend sleeps when idle (the first request can take about a minute) and stored runs are cleared when it restarts.
 
 ## Security
 
-The Gemini key lives only in `backend/.env`, which is git-ignored. Do not commit it.
+The Gemini key lives only in `backend/.env`, which is git-ignored. It is never in the code or the history.

@@ -99,7 +99,7 @@ export default function Workspace({ id }: { id: string }) {
   }, [id])
 
   useEffect(() => {
-    let stop = false, t = 0
+    let stop = false, t = 0, fails = 0
     const poll = async () => {
       try {
         const s = await api.status(id)
@@ -111,7 +111,7 @@ export default function Workspace({ id }: { id: string }) {
           if (!r.ai_pending && s.stage === 'done') return
         }
         t = window.setTimeout(poll, 900)
-      } catch (e: any) { setErr(e.message) }
+      } catch (e: any) { if (++fails > 4) setErr(e.message); else t = window.setTimeout(poll, 1500) }
     }
     poll()
     return () => { stop = true; window.clearTimeout(t) }

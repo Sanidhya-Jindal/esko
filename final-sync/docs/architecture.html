@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font:13px/1.4 Inter,system-ui,sans-serif;color:#0f172a;background:#f8fafc}
+.wrap{width:1400px;padding:28px 32px;box-sizing:border-box}
+h1{font-size:22px;margin:0 0 2px}.sub{color:#64748b;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:230px 40px 1fr 40px 260px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.box b{display:block;font-size:13.5px;margin-bottom:3px}.box span{color:#475569;font-size:12px}
+.arrow{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:26px}
+.lane{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.code{background:#eef2ff;border:1px solid #c7d2fe}.ai{background:#f5f3ff;border:1px solid #ddd6fe}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.box .tag{color:#fff;font-size:10.5px}.lane>.tag{align-self:flex-start}.tc{background:#4f46e5;color:#fff}.ta{background:#7c3aed;color:#fff}.tf{background:#059669;color:#fff}.tg{background:#334155;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mid{display:flex;flex-direction:column;gap:12px}
+.fix{margin-top:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.fix .box{flex:1}.fix .a{color:#10b981;font-size:22px}
+.note{margin-top:14px;color:#64748b;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>Greenlit: architecture</h1>
+<div class="sub">Code measures, AI looks, a person decides. Only deterministic code checks can fail an artwork.</div>
+<div class="grid">
+ <div class="col">
+  <div class="box"><span class="tag tg">Input</span><b>Artwork PDF</b><span>Print-ready file with dieline, technical layers, spot inks</span></div>
+  <div class="box"><span class="tag tg">Input</span><b>Approved content sheet (.xlsx)</b><span>Ingredients, allergens, nutrition, UPC, net weight, claims</span></div>
+  <div class="box"><span class="tag tg">Input</span><b>Rulebooks (YAML)</b><span>US FDA 21 CFR 101 (23 rules) + company rulebook (17 rules). Every rule quotes its source sentence.</span></div>
+  <div class="box"><span class="tag ta">AI</span><b>Rulebook compiler</b><span>Plain-language rules → executable rules. Server verifies each quote word for word; a person approves.</span></div>
+ </div>
+ <div class="arrow">→</div>
+ <div class="mid">
+  <div class="row">
+   <div class="box"><span class="tag tg">Parse · PyMuPDF</span><b>Artwork model</b><span>Text runs with font, size, colour, layer. Dieline panels, PDP and info panel. Non-printing layers filtered. Hidden objects, inks, barcode bars.</span></div>
+   <div class="box"><span class="tag tg">Parse · openpyxl</span><b>Spec model</b><span>Every approved field with its cell reference (e.g. Content Sheet!B26) for traceable diffs.</span></div>
+  </div>
+  <div class="lane code"><span class="tag tc">Code checks · deterministic · ~1 s</span>
+   <div class="row">
+    <div class="box"><b>Content sheet diff</b><span>Word-level diff per block, paragraph grouping on the real layout</span></div>
+    <div class="box"><b>Nutrition maths</b><span>Calories from macros, %DV recalculated from FDA Daily Values, internal consistency</span></div>
+    <div class="box"><b>Type size in mm</b><span>Glyph ink measured at 1200 dpi (1/16 in rule, net-quantity height by PDP area)</span></div>
+    <div class="box"><b>Barcode, inks, prepress</b><span>Decode bars + check digit + magnification; spot-ink coverage map; safe area; hidden text</span></div>
+   </div>
+   <span style="color:#3730a3;font-size:12px">Result: Pass or <b>Definite fail</b> with evidence boxes, measured values and the quoted rule</span>
+  </div>
+  <div class="lane ai"><span class="tag ta">AI checks · Gemini · two independent passes</span>
+   <div class="row">
+    <div class="box"><b>Pass 1: whole carton</b><span>Symbols, logos, visual claims (vegan mark, organic seal, recycling)</span></div>
+    <div class="box"><b>Pass 2: panel crops at 200 dpi</b><span>Same question, different view. Answers limited to a fixed list per rule.</span></div>
+   </div>
+   <span style="color:#5b21b6;font-size:12px">Both agree → Pass or <b>Needs review</b> · disagree → <b>Can't verify</b> · AI never fails an artwork on its own</span>
+  </div>
+ </div>
+ <div class="arrow">→</div>
+ <div class="col">
+  <div class="box"><span class="tag tg">Output</span><b>Launch verdict</b><span>Not ready / Needs review / Ready, with counts by status and severity</span></div>
+  <div class="box"><span class="tag tg">Web app · React</span><b>Review workspace</b><span>Zoomable artwork with evidence boxes, x-ray for hidden text, approved-vs-artwork diff, %DV table, the two AI passes</span></div>
+  <div class="box"><span class="tag tg">Human in the loop</span><b>Reviewer decisions + audit log</b><span>Confirm, false alarm, accept risk. Ask the AI about any finding. Printable report.</span></div>
+  <div class="box"><span class="tag tg">Quality</span><b>Error-injection bench</b><span>Errors written into the real PDF, full re-check: 10/10 caught, 0 false alarms</span></div>
+ </div>
+</div>
+<div class="fix">
+ <div class="box"><span class="tag tf">Fix Agent</span><b>Approved text edits</b><span>Reviewer picks which suggested fixes to apply</span></div><div class="a">→</div>
+ <div class="box"><b>In-place edit</b><span>Exact text objects removed, new text set in the original font, size and leading</span></div><div class="a">→</div>
+ <div class="box"><b>Pixel guard</b><span>Any change outside the edited box → automatic rollback</span></div><div class="a">→</div>
+ <div class="box"><b>Re-check</b><span>All code checks run again: resolved / new / remaining</span></div><div class="a">→</div>
+ <div class="box"><b>Fixed PDF + designer brief</b><span>What could not be fixed safely goes to a designer with reasons</span></div>
+</div>
+<div class="note">Stack: Python 3.13, FastAPI, PyMuPDF, NumPy, openpyxl, Google Gemini (google-genai) · React 19, TypeScript, Tailwind 4, Vite</div>
+</div></body></html>
