@@ -1,0 +1,166 @@
+# India food labelling rules (FSSAI). Each rule quotes the sentence it enforces, word for word, from
+# Food Safety and Standards (Labelling and Display) Regulations, 2020 (compendium version VIII, 09-09-2025).
+name: India FSSAI labelling (Labelling and Display Regulations 2020)
+market: IN
+rules:
+  - id: FSSAI-NAME-01
+    title: Name of the food on the front of pack
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bgranola\\b", panel: pdp}
+    why: The name must tell the shopper the true nature of the food on the panel they see first.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(1)", quote: "Every package of food shall carry name of the food which indicate the true nature of the food contained in the package, on the Front of Pack", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-VEG-01
+    title: Vegetarian or non-vegetarian symbol on the front
+    category: Regulatory
+    severity: critical
+    check: ai_symbol
+    params: {symbol: "Indian vegetarian mark (a green filled circle inside a square with a green outline) or non-vegetarian mark (a brown filled triangle inside a square with a brown outline)", panel: pdp}
+    why: Every pack sold in India must show the green (veg) or brown (non-veg) mark near the product name. For this carton the minimum circle diameter is 3 mm (display panel up to 100 cm²).
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(4)", quote: "The symbol shall be prominently displayed on the package having contrast background on principal display panel", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-LIC-01
+    title: FSSAI licence number (14 digits)
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "Lic(ence|ense)?\\.?\\s*No\\.?\\s*:?\\s*\\d{14}\\b"}
+    why: The brand owner's 14-digit FSSAI licence number must be printed as "Lic. No." with the FSSAI logo.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(7)(a)", quote: "The FSSAI logo and license number under the Act shall be displayed on the label of the food package in contrast color to the background", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-LOGO-01
+    title: FSSAI logo printed
+    category: Regulatory
+    severity: major
+    check: ai_symbol
+    params: {symbol: "FSSAI logo (the lowercase \"fssai\" wordmark)", panel: null}
+    why: The FSSAI logo goes next to the licence number.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(7)(b)", quote: "The FSSAI logo and license number of the brand owner shall be displayed on the label.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-ADDR-01
+    title: '"Manufactured by" or "Marketed by" before the name and address'
+    category: Regulatory
+    severity: major
+    check: text_present
+    params: {pattern: "\\b(Manufactured|Mfg\\.?|Mfd\\.?|Marketed|Mkt\\.?|Packed)\\s*(&\\s*Marketed\\s*)?by\\b"}
+    why: India requires one of the fixed qualifying phrases; "Produced by" is not one of them.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(6)(a)", quote: "Such name and address shall be preceded by the qualifying words “Manufactured by (Mfg by, Mfd by)” or “Marketed by (Mkt by)” or “Manufactured & Marketed by” or “Packed & Marketed by” as the case may be.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-IMP-01
+    title: Importer's name and address in India
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bimported\\s+(by|&)|\\bimporter\\b"}
+    why: This product is made outside India, so the Indian importer must be named on the pack.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(6)(b)", quote: "Where an article of food is imported into India, the package of food shall also carry the name and complete address of the importer in India.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-COO-01
+    title: Country of origin declared
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "country\\s+of\\s+origin|\\bmade\\s+in\\b|\\bproduct\\s+of\\b"}
+    why: Imported food must state where it was made.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(12)(a)", quote: "The country of origin of the food shall be declared on the label of food imported into India.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-LOT-01
+    title: Batch or lot number
+    category: Regulatory
+    severity: major
+    check: text_present
+    params: {pattern: "\\b(batch|lot)\\s*(no\\.?|number|code)|\\bcode\\s*no\\.?|\\bB\\.\\s*No\\b"}
+    why: A batch or lot number lets a recall find the affected packs.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(9)", quote: "A batch number or code number or lot number shall be declared on the label.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-DATE-01
+    title: Date of manufacture or packing
+    category: Regulatory
+    severity: major
+    check: text_present
+    params: {pattern: "date\\s+of\\s+(manufacture|packaging|packing)|\\b(mfg|mfd|pkd)\\.?\\s*(date|on)\\b|\\bpacked\\s+on\\b"}
+    why: India requires the manufacture or packing date as well as the expiry date.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(10)(a)", quote: "“Date of manufacture or packaging” and “Expiry/Use by” shall be declared on the label.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-DATE-02
+    title: Expiry or "use by" date
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bexpiry\\b|\\buse\\s+by\\b|\\bexpires?\\b"}
+    why: '"Best before" alone is not enough in India; an expiry or use-by date is mandatory.'
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(10)(a)", quote: "However, expression “Best before” may also be used as optional or additional information.", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-MRP-01
+    title: Maximum retail price (MRP)
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bM\\.?\\s?R\\.?\\s?P\\b|maximum\\s+retail\\s+price"}
+    why: Every pack sold in India carries its MRP under the Legal Metrology rules that this regulation points to.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(8)", quote: "Net quantity, Retail Sale Price and Consumer Care details shall be as provided in Legal Metrology Act, 2009", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-ING-01
+    title: Ingredients in descending order
+    category: Regulatory
+    severity: minor
+    check: ingredient_order
+    params: {}
+    why: Ingredients are listed heaviest first, so declared percentages must never go up.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(2)(b)", quote: "The name of ingredients used in the product shall be listed in descending order of their composition by weight or volume", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-ALG-01
+    title: Allergens that are ingredients are not "may contain"
+    category: Allergens
+    severity: critical
+    check: allergen_advisory
+    params: {}
+    why: '"May contain" is only for cross-contamination. Allergens that are ingredients must be declared with "Contains".'
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(14)", quote: "Provided that in case presence of ingredients due to cross contamination which are known to cause allergy may be declared separately as May Contains", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-ALG-02
+    title: A "Contains" allergen declaration
+    category: Allergens
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bContains\\b"}
+    why: Allergens are declared separately, starting with "Contains", using FSSAI class names such as Nut, Milk, Egg or Soy.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(14)", quote: "The following foods and ingredients which are known to cause allergy shall be declared separately as Contains", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-NUT-01
+    title: Nutrition per 100 g
+    category: Nutrition
+    severity: critical
+    check: text_present
+    params: {pattern: "per\\s*100\\s*(g|ml)\\b"}
+    why: India's nutrition table is per 100 g (or 100 ml); a US per-serving table alone does not comply.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(3)(b)", quote: "Nutritional Information per 100g or 100ml or per single consumption pack of the product and per serve percentage (%) contribution to Recommended Dietary Allowance", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-NUT-02
+    title: "%RDA per serve, not US %Daily Value"
+    category: Nutrition
+    severity: major
+    check: text_present
+    params: {pattern: "\\bRDA\\b|recommended\\s+dietary\\s+allowance"}
+    why: India uses % Recommended Dietary Allowance on a 2000 kcal basis.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(3)(b)", quote: "per serve percentage (%) contribution to Recommended Dietary Allowance calculated on the basis of 2000kcal energy", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-NUT-03
+    title: Added sugars declared
+    category: Nutrition
+    severity: major
+    check: text_present
+    params: {pattern: "added\\s+sugars?", panel: info}
+    why: Added sugars are a mandatory line in India's nutrition table.
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "5(3)(b)(ii)(B)", quote: "Carbohydrate (g) and Total Sugars (g), added sugars (g)", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}
+
+  - id: FSSAI-TS-01
+    title: Letter height for the display panel size
+    category: Regulatory
+    severity: major
+    check: min_text_height
+    params: {anchor: "^\\s*INGREDIENTS", char: "o", pdp_factor: 0.4, area_table: [[200, 1.0], [500, 2.0], [2500, 3.0], [null, 6.0]]}
+    why: "Minimum letter height depends on the display panel area (40% of the largest panel): up to 200 cm² 1 mm, up to 500 cm² 2 mm, up to 2500 cm² 3 mm, above that 6 mm (Regulation 6(3) table)."
+    source: {doc: FSS (Labelling and Display) Regulations 2020, clause: "6(2)(a)", quote: "In the case of a rectangular package, forty percent of the product of height and width of the panel of such package having the largest area", url: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf"}

@@ -1,0 +1,216 @@
+# US food labeling rules (FDA). Each rule points to the exact clause it enforces.
+# check: name of the check primitive in app/checks.py; params: its settings.
+name: US FDA food labeling (21 CFR 101)
+market: US
+rules:
+  - id: FDA-ID-01
+    title: Statement of identity on the front panel
+    category: Regulatory
+    severity: critical
+    check: text_present
+    params: {pattern: "\\bgranola\\b", panel: pdp}
+    why: Shoppers must be able to see what the product is on the panel they face on shelf.
+    source: {doc: 21 CFR 101.3, clause: "(a)", quote: "The principal display panel of a food in package form shall bear as one of its principal features a statement of the identity of the commodity.", url: "https://www.ecfr.gov/current/title-21/section-101.3"}
+
+  - id: FDA-NQ-01
+    title: Net quantity on the front panel
+    category: Regulatory
+    severity: critical
+    check: net_quantity
+    params: {aspect: on_pdp}
+    why: The net quantity must be on the panel shown to the shopper; a pack without it cannot legally ship.
+    source: {doc: 21 CFR 101.7, clause: "(a)", quote: "The principal display panel of a food in package form shall bear a declaration of the net quantity of contents.", url: "https://www.ecfr.gov/current/title-21/section-101.7"}
+
+  - id: FDA-NQ-02
+    title: Net quantity in the bottom 30% of the front panel
+    category: Regulatory
+    severity: major
+    check: net_quantity
+    params: {aspect: bottom_30}
+    why: Placement is fixed by regulation so shoppers always find it in the same place.
+    source: {doc: 21 CFR 101.7, clause: "(f)", quote: "It shall be placed on the principal display panel within the bottom 30 percent of the area of the label panel", url: "https://www.ecfr.gov/current/title-21/section-101.7"}
+
+  - id: FDA-NQ-03
+    title: Net quantity in both metric and US units
+    category: Regulatory
+    severity: major
+    check: net_quantity
+    params: {aspect: dual_units}
+    why: US consumer packages must state the quantity in both metric and inch-pound units (for example 16.9 oz (480 g)).
+    source: {doc: "FPLA 15 U.S.C. 1453(a)(2); FDA Food Labeling Guide", clause: "Net quantity", quote: "The net quantity statement must be expressed in both metric and U.S. Customary System terms.", url: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-labeling-guide"}
+
+  - id: FDA-NQ-04
+    title: "\"Net wt\" wording on the quantity statement"
+    category: Regulatory
+    severity: minor
+    check: net_quantity
+    params: {aspect: net_wt_term}
+    why: A weight must be introduced with the term "Net Wt" so it is not confused with other numbers.
+    source: {doc: 21 CFR 101.7, clause: "(j)(3)", quote: "The term “net weight” shall be used when stating the net quantity of contents in terms of weight.", url: "https://www.ecfr.gov/current/title-21/section-101.7"}
+
+  - id: FDA-NQ-05
+    title: Net quantity type is tall enough for the panel size
+    category: Regulatory
+    severity: major
+    check: net_quantity
+    params: {aspect: min_height}
+    why: The minimum height grows with the front panel area so the quantity stays readable.
+    source: {doc: 21 CFR 101.7, clause: "(h)(2), (i)", quote: "Not less than three-sixteenths inch in height on packages the principal display panel of which has an area of more than 25 but not more than 100 square inches.", url: "https://www.ecfr.gov/current/title-21/section-101.7"}
+
+  - id: FDA-TS-01
+    title: Mandatory text at least 1/16 inch tall
+    category: Regulatory
+    severity: major
+    check: min_text_height
+    params: {anchor: "^\\s*INGREDIENTS", char: "o", min_mm: 1.5875}
+    why: Required information must be readable; the lowercase "o" is the reference letter.
+    source: {doc: 21 CFR 101.2, clause: "(c)", quote: "in no case may the letters and/or numbers be less than one-sixteenth inch in height", url: "https://www.ecfr.gov/current/title-21/section-101.2"}
+
+  - id: FDA-IP-01
+    title: Required information on the front or information panel
+    category: Regulatory
+    severity: major
+    check: info_panel_placement
+    params: {fields: {Ingredients: "^\\s*INGREDIENTS", "Name and address": "PRODUCED BY|MANUFACTURED|DISTRIBUTED"}}
+    why: Ingredients, the Nutrition Facts and the name and address belong together on the panel to the right of the front panel.
+    source: {doc: 21 CFR 101.2, clause: "(b), (e)", quote: "All information required ... shall appear either on the principal display panel or on the information panel", url: "https://www.ecfr.gov/current/title-21/section-101.2"}
+
+  - id: FDA-ADDR-01
+    title: Name and full place of business
+    category: Regulatory
+    severity: major
+    check: address
+    params: {}
+    why: Regulators and consumers must be able to reach the responsible company.
+    source: {doc: 21 CFR 101.5, clause: "(d)", quote: "The statement of the place of business shall include the street address, city, State, and ZIP code", url: "https://www.ecfr.gov/current/title-21/section-101.5"}
+
+  - id: FDA-ING-01
+    title: Ingredient percentages in descending order
+    category: Regulatory
+    severity: minor
+    check: ingredient_order
+    params: {}
+    why: Ingredients are listed by weight, heaviest first, so declared percentages must never go up.
+    source: {doc: 21 CFR 101.4, clause: "(a)(1)", quote: "Ingredients ... shall be listed by common or usual name in descending order of predominance by weight", url: "https://www.ecfr.gov/current/title-21/section-101.4"}
+
+  - id: FDA-ALG-01
+    title: Allergens that are ingredients are not "may contain"
+    category: Allergens
+    severity: critical
+    check: allergen_advisory
+    params: {}
+    why: Calling an intentional ingredient "may contain" understates the risk for allergic consumers. Undeclared or mis-declared allergens are a leading cause of food recalls.
+    source: {doc: "FD&C Act 403(w), 403(a)(1)", clause: "21 U.S.C. 343(w), 343(a)(1)", quote: "A food is misbranded if its labeling is false or misleading in any particular", url: "https://www.fda.gov/food/food-labeling-nutrition/food-allergies"}
+
+  - id: FDA-ALG-02
+    title: Allergen wording follows US terms
+    category: Allergens
+    severity: minor
+    check: text_absent
+    params: {pattern: "cereals containing gluten", review: true}
+    why: '"Cereals containing gluten" is EU allergen wording; the US major allergen is "wheat".'
+    source: {doc: "FD&C Act 201(qq)", clause: "21 U.S.C. 321(qq)", quote: "major food allergen means ... milk, egg, fish, Crustacean shellfish, tree nuts, wheat, peanuts, soybeans, and sesame", url: "https://www.fda.gov/food/food-labeling-nutrition/food-allergies"}
+
+  - id: FDA-NF-01
+    title: Nutrition Facts in US format only
+    category: Nutrition
+    severity: major
+    check: nutrition
+    params: {aspect: us_format}
+    why: US Nutrition Facts use kcal, sodium and %DV per serving. kJ, "salt" and "per 100 g" tables belong to the EU format.
+    source: {doc: 21 CFR 101.9, clause: "(d)", quote: "Nutrient information ... shall be presented using the following format", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-02
+    title: Calories add up from fat, carbohydrate and protein
+    category: Nutrition
+    severity: critical
+    check: nutrition
+    params: {aspect: calories}
+    why: Calories are calculated from the macronutrients (9 kcal/g fat, 4 kcal/g carbohydrate and protein). A big gap means one of the numbers is wrong.
+    source: {doc: 21 CFR 101.9, clause: "(c)(1)(i)", quote: "using the general factors of 4, 4, and 9 calories per gram for protein, total carbohydrate, and total fat", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-03
+    title: "%Daily Value matches the amount"
+    category: Nutrition
+    severity: critical
+    check: nutrition
+    params: {aspect: dv_math}
+    why: "%DV is the amount divided by the FDA Daily Value. A wrong %DV misleads people managing fat, sodium or cholesterol."
+    source: {doc: 21 CFR 101.9, clause: "(c)(8)-(9), (d)(7)", quote: "Daily Reference Values (DRVs) ... Reference Daily Intakes (RDIs)", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-04
+    title: Nutrient values are internally consistent
+    category: Nutrition
+    severity: major
+    check: nutrition
+    params: {aspect: consistency}
+    why: Sub-amounts cannot exceed their totals, and the nutrients cannot weigh more than the serving.
+    source: {doc: 21 CFR 101.9, clause: "(c)", quote: "Nutrition information ... shall be based on the food as packaged", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-05
+    title: Added sugars declared when sweeteners are used
+    category: Nutrition
+    severity: critical
+    check: nutrition
+    params: {aspect: added_sugars}
+    why: Honey, syrups and sugars added during processing count as added sugars and must be declared.
+    source: {doc: 21 CFR 101.9, clause: "(c)(6)(iii)", quote: "Added sugars are either added during the processing of foods, or are packaged as such, and include sugars (free, mono- and disaccharides), sugars from syrups and honey", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-06
+    title: Serving size and servings match the pack size
+    category: Nutrition
+    severity: major
+    check: nutrition
+    params: {aspect: servings}
+    why: Servings x serving size should equal the net quantity, and the serving size needs a unit.
+    source: {doc: 21 CFR 101.9, clause: "(b), (d)(3)", quote: "Serving size ... shall be declared ... in a common household measure ... followed by the equivalent metric quantity in parenthesis", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-NF-07
+    title: "%DV footnote present"
+    category: Nutrition
+    severity: minor
+    check: text_present
+    params: {pattern: "% Daily Value \\(DV\\) tells you", panel: info}
+    why: The standard footnote explains what %DV means.
+    source: {doc: 21 CFR 101.9, clause: "(d)(9)", quote: "The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet.", url: "https://www.ecfr.gov/current/title-21/section-101.9"}
+
+  - id: FDA-CL-01
+    title: '"No added sugar" claim vs sweetened ingredients'
+    category: Claims
+    severity: critical
+    check: claim_conflict
+    params:
+      claim: "no\\s+added\\s+sugar"
+      conflicts: [honey, coconut sugar, cane sugar, date syrup, syrup, agave, molasses, dextrose, sucrose, maple]
+    why: The claim is only allowed if no sugar or sugar-containing ingredient is added. A false claim misbrands the product.
+    source: {doc: 21 CFR 101.60, clause: "(c)(2)(i)", quote: "No amount of sugars, as defined in 101.9(c)(6)(ii), or any other ingredient that contains sugars that functionally substitute for added sugars is added during processing or packaging", url: "https://www.ecfr.gov/current/title-21/section-101.60"}
+
+  - id: FDA-CL-02
+    title: Organic seal is supported by the ingredient list
+    category: Claims
+    severity: major
+    check: ai_judge
+    params:
+      question: "Is a USDA ORGANIC seal shown? If so, read the ingredient list: the seal needs at least 95% organic ingredients. Is every agricultural ingredient marked organic (seal supported), or are only some marked organic (seal unsupported)?"
+      answers: {ok: [seal_supported, no_seal], bad: [seal_unsupported]}
+      use_text: true
+    why: The USDA seal may only be used on products with at least 95% organic ingredients.
+    source: {doc: 7 CFR 205.301(b), 205.311, clause: "Organic labeling", quote: "A raw or processed agricultural product sold, labeled, or represented as 'organic' must contain ... not less than 95 percent organically produced raw or processed agricultural products", url: "https://www.ecfr.gov/current/title-7/part-205"}
+
+  - id: FDA-BC-01
+    title: Barcode scans and its check digit is valid
+    category: Prepress
+    severity: critical
+    check: barcode
+    params: {aspect: decode}
+    why: A barcode that does not scan or has a wrong check digit fails at retail checkout.
+    source: {doc: GS1 General Specifications, clause: "UPC-A", quote: "The check digit is calculated from the preceding 11 digits (modulo 10)", url: "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications"}
+
+  - id: FDA-BC-02
+    title: Barcode size within 80-200%
+    category: Prepress
+    severity: major
+    check: barcode
+    params: {aspect: magnification}
+    why: UPC-A bars printed outside 80-200% of nominal size (0.33 mm module) may not scan reliably.
+    source: {doc: GS1 General Specifications, clause: "Symbol specification table 1", quote: "X-dimension 0.264 mm minimum, 0.330 mm target, 0.660 mm maximum", url: "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications"}

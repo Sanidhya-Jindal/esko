@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Palette: Soft White #E8E9DF, Sage Green #A9B887, Deep Olive #2E3D28.
+   Tailwind colour scales are remapped here, so every page shares one system. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-lg: 1.125rem; --text-lg--line-height: 1.45;
+  --text-2xl: 1.5rem; --text-2xl--line-height: 1.25;
+
+  /* Greenlit design: neutral ground, deep green accent */
+  --color-ink: #0A0A0A;
+  --color-cream: #FAFAF8;
+  --color-canvas: #FAFAF8;
+  --color-sage: #CFE6D8;
+  --color-olive: #185338;
+  --color-coral: #2F9E68;
+  --color-white: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-on-brand: #FFFFFF;
+  --color-link: #17603F;
+  --color-sel: #FFFFFF;
+  --color-on-sel: #0A0A0A;
+
+  --color-slate-50: #F7F7F5; --color-slate-100: #F2F2EF; --color-slate-200: #E6E6E2; --color-slate-300: #D4D4CF; --color-slate-400: #A3A39D;
+  --color-slate-500: #6E6E68; --color-slate-600: #52524D; --color-slate-700: #3D3D39; --color-slate-800: #262624; --color-slate-900: #0A0A0A;
+  --color-brand-50: #EEF6F1; --color-brand-100: #DCEDE3; --color-brand-200: #CFE6D8; --color-brand-300: #9FD0B3; --color-brand-400: #4FAE80;
+  --color-brand-500: #2F9E68; --color-brand-600: #185338; --color-brand-700: #12412C; --color-brand-800: #0E3324; --color-brand-900: #0B271C;
+  --color-rose-50: #FEF3F2; --color-rose-100: #FEE4E2; --color-rose-200: #FAD4CF; --color-rose-300: #F5A39B; --color-rose-400: #EE6B5F;
+  --color-rose-500: #E5372B; --color-rose-600: #B42318; --color-rose-700: #912018; --color-rose-800: #7A1A14; --color-rose-900: #55120E;
+  --color-amber-50: #FFF8EB; --color-amber-100: #FEEFCB; --color-amber-200: #F9DFAE; --color-amber-300: #F7C46C; --color-amber-400: #F5A524;
+  --color-amber-500: #D98A0B; --color-amber-600: #8A4B08; --color-amber-700: #733F07; --color-amber-800: #5C3306; --color-amber-900: #452604;
+  --color-emerald-50: #EEF6F1; --color-emerald-100: #DCEDE3; --color-emerald-200: #CFE6D8; --color-emerald-300: #9FD0B3; --color-emerald-400: #4FAE80;
+  --color-emerald-500: #2F9E68; --color-emerald-600: #17603F; --color-emerald-700: #0B5132; --color-emerald-800: #0A4029; --color-emerald-900: #08301F;
+  --color-sky-50: #F4F4F2; --color-sky-100: #EAEAE6; --color-sky-200: #DCDCD7; --color-sky-300: #C4C4BE; --color-sky-400: #A3A39D;
+  --color-sky-500: #85857F; --color-sky-600: #6E6E68; --color-sky-700: #52524D; --color-sky-800: #3D3D39; --color-sky-900: #262624;
+  --color-violet-50: #E8EEF3; --color-violet-100: #D3DEE8; --color-violet-200: #AFC3D4; --color-violet-300: #85A2BA; --color-violet-400: #5F829E;
+  --color-violet-500: #456A88; --color-violet-600: #375672; --color-violet-700: #2C455C; --color-violet-800: #223648; --color-violet-900: #192836;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-slate-900 antialiased; font-feature-settings: "cv11", "ss03"; }
+::selection { background: #CFE6D8; }
+
+.font-display { font-family: var(--font-display); }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #BCC1AC transparent; }
+.shimmer { background: linear-gradient(90deg, #E2E4D8 0%, #D4D7C8 50%, #E2E4D8 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes pop { 0% { transform: scale(.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop .18s ease-out; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(110,132,80,.45); } 100% { box-shadow: 0 0 0 12px rgba(110,132,80,0); } }
+.pulse-ring { animation: pulse-ring 1.6s infinite; }
+.checker { background-image: linear-gradient(rgba(46,61,40,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(46,61,40,.06) 1px, transparent 1px); background-size: 32px 32px; }
+
+/* thin, precise icon strokes everywhere */
+svg.lucide { stroke-width: 1.5; }
+
+/* ---------- background: blueprint grid with light travelling along the lines ---------- */
+.atmos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.atmos .blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55; }
+.atmos .grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(46,61,40,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(46,61,40,.075) 1px, transparent 1px);
+  background-size: var(--cell, 96px) var(--cell, 96px); background-position: 0 0;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 55%, transparent 100%); }
+.atmos .tx { position: absolute; height: 1px; width: 180px; top: var(--p);
+  background: linear-gradient(90deg, transparent, rgba(94,112,70,.75), transparent); animation: tx var(--d) linear var(--delay) infinite; }
+.atmos .ty { position: absolute; width: 1px; height: 180px; left: var(--p);
+  background: linear-gradient(180deg, transparent, rgba(94,112,70,.75), transparent); animation: ty var(--d) linear var(--delay) infinite; }
+@keyframes tx { from { transform: translateX(-200px); } to { transform: translateX(110vw); } }
+@keyframes ty { from { transform: translateY(-200px); } to { transform: translateY(110vh); } }
+.grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .045; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* frosted glass panel */
+.glass { background: linear-gradient(160deg, rgba(251,251,246,.72), rgba(239,240,232,.5)); border: 1px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 40px 90px -40px rgba(36,50,31,.45); backdrop-filter: blur(20px) saturate(130%); -webkit-backdrop-filter: blur(20px) saturate(130%); }
+
+/* glass bubbles that float in front of content */
+.bubble { position: absolute; border-radius: 9999px; pointer-events: none; width: var(--s); height: var(--s);
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,.35) 18%, rgba(255,255,255,.08) 45%, rgba(169,184,135,.28) 78%, rgba(255,255,255,.55) 100%);
+  border: 1px solid rgba(255,255,255,.7); box-shadow: inset -8px -10px 24px rgba(94,112,70,.18), inset 6px 8px 18px rgba(255,255,255,.6), 0 24px 40px -20px rgba(36,50,31,.35);
+  backdrop-filter: blur(3px) saturate(140%); -webkit-backdrop-filter: blur(3px) saturate(140%);
+  animation: bob var(--d, 7s) ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes bob { from { transform: translate3d(0, -10px, 0); } to { transform: translate3d(6px, 12px, 0); } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.rise { animation: rise .9s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) { .atmos .tx, .atmos .ty { animation: none; opacity: 0; } .rise, .bubble { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #F5F6EF; backdrop-filter: none; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-break { break-before: page; }
+}

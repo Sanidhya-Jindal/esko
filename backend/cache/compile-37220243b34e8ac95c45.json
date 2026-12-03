@@ -1,0 +1,327 @@
+{
+ "model": "gemini-3-flash-preview",
+ "task": "compile",
+ "at": 1796146829.8077645,
+ "data": {
+  "name": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+  "rules": [
+   {
+    "id": "DF-SPEC-01",
+    "title": "Ingredient List Match",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "spec_match",
+    "params": {
+     "field": "ingredients",
+     "anchor": null
+    },
+    "why": "Ingredient lists must strictly match the approved content to ensure consumer safety and regulatory compliance.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.1",
+     "quote": "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."
+    }
+   },
+   {
+    "id": "DF-SPEC-02",
+    "title": "Allergen Statement Match",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "spec_match",
+    "params": {
+     "field": "allergen",
+     "anchor": null
+    },
+    "why": "Errors in allergen statements pose a severe health risk to consumers.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.1",
+     "quote": "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."
+    }
+   },
+   {
+    "id": "DF-SPEC-03",
+    "title": "Storage Instructions Match",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "spec_match",
+    "params": {
+     "field": "storage",
+     "anchor": null
+    },
+    "why": "Incorrect storage information can lead to product spoilage and safety issues.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.1",
+     "quote": "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."
+    }
+   },
+   {
+    "id": "DF-SPEC-04",
+    "title": "Marketing Copy Match",
+    "category": "Approved product information",
+    "severity": "minor",
+    "check": "spec_match",
+    "params": {
+     "field": "marketing_copy",
+     "anchor": null
+    },
+    "why": "Consistency in brand messaging across all packaging is required.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.1",
+     "quote": "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."
+    }
+   },
+   {
+    "id": "DF-SPEC-05",
+    "title": "Dietary Statement Match",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "spec_match",
+    "params": {
+     "field": "dietary",
+     "anchor": null
+    },
+    "why": "Dietary claims must be accurate to prevent false health statements.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.1",
+     "quote": "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."
+    }
+   },
+   {
+    "id": "DF-SPEC-06",
+    "title": "Net Quantity Accuracy",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "net_quantity",
+    "params": {
+     "aspect": "matches_spec"
+    },
+    "why": "The weight on the pack must match the actual content specified in the master data.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.2",
+     "quote": "The net quantity on the artwork must equal the approved package size in the Content Sheet."
+    }
+   },
+   {
+    "id": "DF-SPEC-07",
+    "title": "Barcode Verification",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "barcode",
+    "params": {
+     "aspect": "matches_spec"
+    },
+    "why": "Incorrect barcodes lead to supply chain errors and retail rejection.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.3",
+     "quote": "The barcode must encode the UPC listed in the Content Sheet."
+    }
+   },
+   {
+    "id": "DF-SPEC-08",
+    "title": "Serving Size Verification",
+    "category": "Approved product information",
+    "severity": "critical",
+    "check": "nutrition",
+    "params": {
+     "aspect": "servings_spec"
+    },
+    "why": "The number of servings must align with the nutritional data provided in the content sheet.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "1.4",
+     "quote": "The number of servings per container must match the Content Sheet."
+    }
+   },
+   {
+    "id": "DF-CLAIM-01",
+    "title": "Vegan Claim Validity",
+    "category": "Claims",
+    "severity": "critical",
+    "check": "claim_conflict",
+    "params": {
+     "claim": "Vegan|Certified Vegan|Suitable for Vegans",
+     "conflicts": [
+      "honey",
+      "milk",
+      "whey",
+      "egg",
+      "gelatin",
+      "beeswax"
+     ]
+    },
+    "why": "Vegan claims are invalidated if ingredients of animal origin are present.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "2.1",
+     "quote": "\"Vegan\", \"Certified Vegan\" or \"Suitable for Vegans\" may only appear when no ingredient is of animal origin."
+    }
+   },
+   {
+    "id": "DF-CLAIM-02",
+    "title": "Non-GMO Mark Requirement",
+    "category": "Claims",
+    "severity": "critical",
+    "check": "ai_symbol",
+    "params": {
+     "symbol": "Non-GMO Project Verified logo",
+     "panel": null
+    },
+    "why": "GMO-free claims require third-party verification symbols to prevent regulatory risk.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "2.2",
+     "quote": "\"GMO free\" must be backed by a third-party verification mark (for example Non-GMO Project Verified)."
+    }
+   },
+   {
+    "id": "DF-FORMAT-01",
+    "title": "No EU Reference Intake Icons",
+    "category": "Market format",
+    "severity": "major",
+    "check": "front_of_pack_eu",
+    "params": {},
+    "why": "EU-specific nutritional icons are not permitted on US market packaging.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "3.1",
+     "quote": "US packs must not carry EU-style front-of-pack Reference Intake icons (kJ, \"Saturates\", \"Salt\")."
+    }
+   },
+   {
+    "id": "DF-FORMAT-02",
+    "title": "No EU Nutrition Table",
+    "category": "Market format",
+    "severity": "major",
+    "check": "text_absent",
+    "params": {
+     "pattern": "Typical values per 100 g",
+     "review": true
+    },
+    "why": "US packaging must use the FDA Nutrition Facts format, not the EU 'per 100g' table.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "3.2",
+     "quote": "US packs must not carry an EU \"Typical values per 100 g\" nutrition table, visible or hidden."
+    }
+   },
+   {
+    "id": "DF-PRINT-01",
+    "title": "Approved Ink Palette",
+    "category": "Print and prepress",
+    "severity": "minor",
+    "check": "allowed_inks",
+    "params": {
+     "inks": [
+      "Cyan",
+      "Magenta",
+      "Yellow",
+      "Black",
+      "PANTONE 268 C"
+     ]
+    },
+    "why": "Only specific brand colors and CMYK are allowed to manage printing costs and brand consistency.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "4.1",
+     "quote": "Approved printing inks: Cyan, Magenta, Yellow, Black and PANTONE 268 C (brand purple)."
+    }
+   },
+   {
+    "id": "DF-PRINT-02",
+    "title": "Hidden Content Removal",
+    "category": "Print and prepress",
+    "severity": "minor",
+    "check": "hidden_content",
+    "params": {},
+    "why": "Hidden objects can cause unexpected print results and increase file complexity.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "4.2",
+     "quote": "No hidden objects: text or graphics covered by other artwork must be deleted before release."
+    }
+   },
+   {
+    "id": "DF-PRINT-03",
+    "title": "Safe Area Compliance",
+    "category": "Print and prepress",
+    "severity": "minor",
+    "check": "safe_area",
+    "params": {},
+    "why": "Text must be kept away from trim and fold lines to avoid being cut off.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "4.3",
+     "quote": "All live text must sit inside the safe area (the \"Artwork panel\" guide), away from cuts and folds."
+    }
+   },
+   {
+    "id": "DF-PRINT-04",
+    "title": "Minimum Font Size",
+    "category": "Print and prepress",
+    "severity": "major",
+    "check": "min_font_pt",
+    "params": {
+     "min_pt": 6
+    },
+    "why": "Mandatory text must meet minimum size requirements for legibility and legal compliance.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "4.4",
+     "quote": "No mandatory text smaller than 6 pt."
+    }
+   },
+   {
+    "id": "DF-SYMBOL-01",
+    "title": "Recyclable Mark Presence",
+    "category": "Required symbols",
+    "severity": "major",
+    "check": "ai_symbol",
+    "params": {
+     "symbol": "recyclable paperboard mark",
+     "panel": null
+    },
+    "why": "The recyclable paperboard mark is a required sustainability disclosure.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "5.1",
+     "quote": "The recyclable paperboard mark must appear on the pack."
+    }
+   },
+   {
+    "id": "DF-SYMBOL-02",
+    "title": "Certified Vegan Logo Placement",
+    "category": "Required symbols",
+    "severity": "major",
+    "check": "ai_symbol",
+    "params": {
+     "symbol": "Certified Vegan (vegan.org) logo",
+     "panel": "pdp"
+    },
+    "why": "Vegan claims must be supported by the official logo on the principal display panel.",
+    "source": {
+     "doc": "Dancing Fish Granola Co. \u2014 Packaging Artwork Rulebook (US)",
+     "clause": "5.2",
+     "quote": "If the pack claims vegan, the Certified Vegan (vegan.org) logo must appear on the front panel."
+    }
+   }
+  ],
+  "unmapped": [
+   {
+    "clause": "2.1",
+    "quote": "Honey, milk, whey, egg, gelatin and beeswax are animal-derived.",
+    "reason": "This is a definition used in the parameters of the claim_conflict check, not a standalone executable rule."
+   },
+   {
+    "clause": "2.2",
+    "quote": "A text-only claim needs Regulatory sign-off.",
+    "reason": "Regulatory sign-off is a manual workflow process and cannot be checked solely on the artwork file."
+   }
+  ]
+ }
+}

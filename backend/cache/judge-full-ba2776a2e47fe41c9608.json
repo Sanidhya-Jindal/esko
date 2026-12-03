@@ -1,0 +1,64 @@
+{
+ "model": "gemini-3-flash-preview",
+ "task": "judge-full",
+ "at": 1796196554.211728,
+ "data": {
+  "answers": [
+   {
+    "id": "FSSAI-VEG-01",
+    "answer": "absent",
+    "confidence": 1.0,
+    "reason": "I do not see any Indian vegetarian or non-vegetarian marks on the packaging.",
+    "image": 1,
+    "box_2d": null
+   },
+   {
+    "id": "FSSAI-LOGO-01",
+    "answer": "absent",
+    "confidence": 1.0,
+    "reason": "The FSSAI logo is not present on any panel of the artwork.",
+    "image": 1,
+    "box_2d": null
+   },
+   {
+    "id": "CO-CL-02",
+    "answer": "text_only_claim",
+    "confidence": 0.9,
+    "reason": "There is a graphic circle with 'GMO FREE' text on the left panel, but it is not a third-party verification logo.",
+    "image": 1,
+    "box_2d": [
+     277,
+     166,
+     332,
+     206
+    ]
+   },
+   {
+    "id": "CO-SYM-01",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "A recycling symbol with 'PAPERBOARD PACKAGING RECYCLABLE' is printed above the Nutrition Facts table on the right-most panel.",
+    "image": 1,
+    "box_2d": [
+     391,
+     891,
+     433,
+     926
+    ]
+   },
+   {
+    "id": "CO-SYM-02",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "The Certified Vegan heart-V logo from vegan.org is visible on the front panel next to the main logo.",
+    "image": 1,
+    "box_2d": [
+     289,
+     756,
+     354,
+     811
+    ]
+   }
+  ]
+ }
+}

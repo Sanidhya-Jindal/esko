@@ -1,0 +1,64 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "task": "judge-crops",
+ "at": 1796196537.0547774,
+ "data": {
+  "answers": [
+   {
+    "id": "FSSAI-VEG-01",
+    "answer": "absent",
+    "confidence": 1.0,
+    "reason": "Neither Indian vegetarian nor non-vegetarian statutory symbols are present on any panel.",
+    "image": 1,
+    "box_2d": null
+   },
+   {
+    "id": "FSSAI-LOGO-01",
+    "answer": "absent",
+    "confidence": 1.0,
+    "reason": "The FSSAI logo is not present anywhere across all visible artwork panels.",
+    "image": 1,
+    "box_2d": null
+   },
+   {
+    "id": "CO-CL-02",
+    "answer": "text_only_claim",
+    "confidence": 1.0,
+    "reason": "Only text-based GMO free claims are present (e.g. 'GMO FREE') without a third-party verification mark.",
+    "image": 8,
+    "box_2d": [
+     568,
+     422,
+     803,
+     555
+    ]
+   },
+   {
+    "id": "CO-SYM-01",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "A paperboard recycling loop logo is printed at the top of the left panel.",
+    "image": 1,
+    "box_2d": [
+     44,
+     381,
+     150,
+     580
+    ]
+   },
+   {
+    "id": "CO-SYM-02",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "The Certified Vegan heart-V logo is printed on the top flap (front).",
+    "image": 7,
+    "box_2d": [
+     626,
+     775,
+     929,
+     959
+    ]
+   }
+  ]
+ }
+}

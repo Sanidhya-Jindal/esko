@@ -1,0 +1,61 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "task": "judge-crops",
+ "at": 1796146101.798315,
+ "data": {
+  "answers": [
+   {
+    "id": "FDA-CL-02",
+    "answer": "seal_unsupported",
+    "confidence": 0.95,
+    "reason": "A USDA ORGANIC seal is present on the back panel, but only the first ingredient in the ingredients list is marked as organic.",
+    "image": 4,
+    "box_2d": [
+     752,
+     567,
+     896,
+     719
+    ]
+   },
+   {
+    "id": "CO-CL-02",
+    "answer": "text_only_claim",
+    "confidence": 0.95,
+    "reason": "The pack shows 'GMO FREE' as text/badge on the top flap and back panel, but no third-party verification mark like the Non-GMO Project butterfly logo.",
+    "image": 8,
+    "box_2d": [
+     573,
+     434,
+     814,
+     554
+    ]
+   },
+   {
+    "id": "CO-SYM-01",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "The paperboard recycling loop symbol is printed clearly at the top of the left panel.",
+    "image": 1,
+    "box_2d": [
+     53,
+     386,
+     143,
+     571
+    ]
+   },
+   {
+    "id": "CO-SYM-02",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "The Certified Vegan heart-V logo is printed on the front top flap artwork.",
+    "image": 7,
+    "box_2d": [
+     631,
+     781,
+     926,
+     953
+    ]
+   }
+  ]
+ }
+}

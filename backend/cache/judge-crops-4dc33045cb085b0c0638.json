@@ -1,0 +1,61 @@
+{
+ "model": "gemini-3-flash-preview",
+ "task": "judge-crops",
+ "at": 1796145201.9983258,
+ "data": {
+  "answers": [
+   {
+    "id": "FDA-CL-02",
+    "answer": "seal_unsupported",
+    "confidence": 1.0,
+    "reason": "A USDA Organic seal is present on the back panel, but the ingredient list only identifies 'Organic Wholegrain Oat Flakes' as organic, leaving several other agricultural ingredients unmarked.",
+    "image": 4,
+    "box_2d": [
+     757,
+     563,
+     891,
+     724
+    ]
+   },
+   {
+    "id": "CO-CL-02",
+    "answer": "text_only_claim",
+    "confidence": 1.0,
+    "reason": "The claim 'GMO free' is present as text on the back panel, but no third-party verification mark or logo is visible.",
+    "image": 4,
+    "box_2d": [
+     780,
+     79,
+     824,
+     408
+    ]
+   },
+   {
+    "id": "CO-SYM-01",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "A paperboard recycling symbol is clearly visible on the top of the left panel.",
+    "image": 1,
+    "box_2d": [
+     52,
+     385,
+     146,
+     569
+    ]
+   },
+   {
+    "id": "CO-SYM-02",
+    "answer": "present",
+    "confidence": 1.0,
+    "reason": "The Certified Vegan heart-V logo is printed on the front panel graphic.",
+    "image": 7,
+    "box_2d": [
+     626,
+     779,
+     922,
+     952
+    ]
+   }
+  ]
+ }
+}

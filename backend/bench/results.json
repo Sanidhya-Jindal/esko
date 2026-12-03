@@ -1,0 +1,190 @@
+{
+  "mutations": 10,
+  "injected": 10,
+  "caught": 10,
+  "false_alarms": 0,
+  "rows": [
+    {
+      "name": "Storage text changed",
+      "change": "“cool, dry place” → “warm place”",
+      "targets": [
+        "CO-SPEC-03"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "1 difference(s) from the approved text: “cool dry” → “warm”",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 2.09
+    },
+    {
+      "name": "Marketing copy typo",
+      "change": "“tail fins” → “tail fin”",
+      "targets": [
+        "CO-SPEC-04"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "1 difference(s) from the approved text: “fins” → “fin”",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 1.81
+    },
+    {
+      "name": "Allergen swapped",
+      "change": "“Brazil Nuts” → “Peanuts”",
+      "targets": [
+        "CO-SPEC-02"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "1 difference(s) from the approved text: “Brazil Nuts” → “Peanuts”",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 2.94
+    },
+    {
+      "name": "Net quantity changed",
+      "change": "“480g” → “450g”",
+      "targets": [
+        "CO-SPEC-06"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Artwork says 450g, content sheet says 480g.",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 1.91
+    },
+    {
+      "name": "Servings changed",
+      "change": "“8 servings” → “6 servings”",
+      "targets": [
+        "CO-SPEC-08"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Artwork says 6 servings, content sheet says 8.",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 2.02
+    },
+    {
+      "name": "%DV footnote reworded",
+      "change": "“Daily Value (DV) tells” → “Daily Value shows”",
+      "targets": [
+        "FDA-NF-07"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Not found on the Left panel.",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 2.13
+    },
+    {
+      "name": "Ingredient % out of order",
+      "change": "“Honey (1%)” → “Honey (97%)”",
+      "targets": [
+        "FDA-ING-01"
+      ],
+      "before": [
+        "pass"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Percentages go up: 79% then 97%",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 2.96
+    },
+    {
+      "name": "Total Sugars 18g → 81g",
+      "change": "“Total Sugars 18g” → “Total Sugars 81g”",
+      "targets": [
+        "FDA-NF-04"
+      ],
+      "before": [
+        "review"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Sugars exceed total carbohydrate; fat + carbohydrate + protein = 115 g, more than the 85 (unit missing, read as g) serving; trans fat 8 g is implausible without hydrogenated oils.",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 1.88
+    },
+    {
+      "name": "Saturated Fat 5g → 9g",
+      "change": "“Saturated Fat 5g” → “Saturated Fat 9g”",
+      "targets": [
+        "FDA-NF-03"
+      ],
+      "before": [
+        "fail"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "10 of 11 %DV values are wrong: Total Fat 2.2% (should be 19%), Saturated Fat 8% (should be 45%), Cholesterol 26% (should be 15%), Sodium 12% (should be 1%), Total Carbohydrate 18% (should be 24%)…",
+      "caught": true,
+      "related": [
+        "FDA-NF-04"
+      ],
+      "collateral": [],
+      "seconds": 1.85
+    },
+    {
+      "name": "Calories 166 → 266",
+      "change": "“166” → “266”",
+      "targets": [
+        "FDA-NF-02"
+      ],
+      "before": [
+        "fail"
+      ],
+      "after": [
+        "fail"
+      ],
+      "message": "Declared 266 kcal, but fat, carbohydrate and protein give 523–535 kcal (9×15 + 4×66 + 4×34 = 535 kcal).",
+      "caught": true,
+      "related": [],
+      "collateral": [],
+      "seconds": 1.82
+    }
+  ]
+}

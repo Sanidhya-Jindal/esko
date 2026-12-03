@@ -1,0 +1,61 @@
+{
+ "model": "gemini-3-flash-preview",
+ "task": "judge-full",
+ "at": 1796145358.6794064,
+ "data": {
+  "answers": [
+   {
+    "id": "FDA-CL-02",
+    "answer": "seal_unsupported",
+    "confidence": 1,
+    "reason": "The USDA Organic seal is present on the back panel, but in the ingredient list, only the first ingredient (Oat Flakes) is explicitly marked as organic, while others like Almonds, Pecans, and Honey are not.",
+    "image": 1,
+    "box_2d": [
+     687,
+     208,
+     742,
+     258
+    ]
+   },
+   {
+    "id": "CO-CL-02",
+    "answer": "text_only_claim",
+    "confidence": 1,
+    "reason": "There is a self-made 'GMO FREE' logo and text claim, but no third-party verification mark like the Non-GMO Project butterfly.",
+    "image": 1,
+    "box_2d": [
+     277,
+     167,
+     331,
+     206
+    ]
+   },
+   {
+    "id": "CO-SYM-01",
+    "answer": "present",
+    "confidence": 1,
+    "reason": "A recyclable paperboard symbol is printed on the side panel above the nutrition facts.",
+    "image": 1,
+    "box_2d": [
+     390,
+     891,
+     432,
+     926
+    ]
+   },
+   {
+    "id": "CO-SYM-02",
+    "answer": "present",
+    "confidence": 1,
+    "reason": "The Certified Vegan heart-V logo is clearly visible on the front panel to the right of the brand logo.",
+    "image": 1,
+    "box_2d": [
+     289,
+     756,
+     355,
+     811
+    ]
+   }
+  ]
+ }
+}

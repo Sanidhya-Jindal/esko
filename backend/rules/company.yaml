@@ -1,0 +1,161 @@
+# Compiled from company_rulebook.md (each rule keeps the sentence it came from).
+# The app can re-create this file from the markdown with the AI rulebook compiler.
+name: Dancing Fish brand & prepress rulebook v3.2
+market: US
+rules:
+  - id: CO-SPEC-01
+    title: Ingredient list matches the approved content sheet
+    category: Spec match
+    severity: critical
+    check: spec_match
+    params: {field: ingredients, anchor: "^\\s*INGREDIENTS"}
+    why: The artwork must say exactly what was approved; any difference is either a recipe change or a typo.
+    source: {doc: Company rulebook v3.2, clause: "1.1", quote: "Every artwork must match the approved Content Sheet word for word for the ingredient list, the allergen statement, the storage instructions, the marketing copy and the dietary statement."}
+
+  - id: CO-SPEC-02
+    title: Allergen statement matches the content sheet
+    category: Spec match
+    severity: critical
+    check: spec_match
+    params: {field: allergen, anchor: "^\\s*ALLERGEN"}
+    why: Allergen wording is safety-critical and must be the approved text.
+    source: {doc: Company rulebook v3.2, clause: "1.1", quote: "Every artwork must match the approved Content Sheet word for word for ... the allergen statement"}
+
+  - id: CO-SPEC-03
+    title: Storage instructions match the content sheet
+    category: Spec match
+    severity: minor
+    check: spec_match
+    params: {field: storage, anchor: "^\\s*Store in"}
+    why: Storage text affects shelf life and food safety.
+    source: {doc: Company rulebook v3.2, clause: "1.1", quote: "... the storage instructions ..."}
+
+  - id: CO-SPEC-04
+    title: Marketing copy matches the content sheet
+    category: Spec match
+    severity: minor
+    check: spec_match
+    params: {field: marketing_copy}
+    why: Only approved marketing copy may be printed.
+    source: {doc: Company rulebook v3.2, clause: "1.1", quote: "... the marketing copy ..."}
+
+  - id: CO-SPEC-05
+    title: Dietary statement matches the content sheet
+    category: Spec match
+    severity: major
+    check: spec_match
+    params: {field: dietary, anchor: "^\\s*DIETARY INFORMATION"}
+    why: Dietary statements are claims and must be the approved wording.
+    source: {doc: Company rulebook v3.2, clause: "1.1", quote: "... and the dietary statement."}
+
+  - id: CO-SPEC-06
+    title: Net quantity matches the content sheet
+    category: Spec match
+    severity: critical
+    check: net_quantity
+    params: {aspect: matches_spec}
+    why: Printing the wrong pack size is a legal short-fill or over-fill issue.
+    source: {doc: Company rulebook v3.2, clause: "1.2", quote: "The net quantity on the artwork must equal the approved package size in the Content Sheet."}
+
+  - id: CO-SPEC-07
+    title: Barcode encodes the approved UPC
+    category: Spec match
+    severity: critical
+    check: barcode
+    params: {aspect: matches_spec}
+    why: A wrong UPC rings up the wrong product at checkout.
+    source: {doc: Company rulebook v3.2, clause: "1.3", quote: "The barcode must encode the UPC listed in the Content Sheet."}
+
+  - id: CO-SPEC-08
+    title: Servings per container match the content sheet
+    category: Spec match
+    severity: major
+    check: nutrition
+    params: {aspect: servings_spec}
+    why: The Nutrition Facts must reflect the approved serving plan.
+    source: {doc: Company rulebook v3.2, clause: "1.4", quote: "The number of servings per container must match the Content Sheet."}
+
+  - id: CO-CL-01
+    title: Vegan claim vs animal-derived ingredients
+    category: Claims
+    severity: critical
+    check: claim_conflict
+    params:
+      claim: "\\bvegans?\\b|certified\\s+vegan"
+      conflicts: [honey, milk, whey, egg, gelatin, beeswax]
+    why: Honey is animal-derived, so the product cannot be called vegan.
+    source: {doc: Company rulebook v3.2, clause: "2.1", quote: "\"Vegan\", \"Certified Vegan\" or \"Suitable for Vegans\" may only appear when no ingredient is of animal origin. Honey, milk, whey, egg, gelatin and beeswax are animal-derived."}
+
+  - id: CO-CL-02
+    title: GMO-free claim has verification
+    category: Claims
+    severity: major
+    check: ai_judge
+    params:
+      question: "Does the pack show a third-party non-GMO verification mark (for example the 'Non-GMO Project Verified' butterfly logo) anywhere, or only the words 'GMO FREE'?"
+      answers: {ok: [verified_mark_present, no_gmo_claim], bad: [text_only_claim]}
+    why: Unverified GMO-free claims are a common source of consumer complaints and legal challenges.
+    source: {doc: Company rulebook v3.2, clause: "2.2", quote: "\"GMO free\" must be backed by a third-party verification mark (for example Non-GMO Project Verified). A text-only claim needs Regulatory sign-off."}
+
+  - id: CO-MKT-01
+    title: No EU front-of-pack nutrition icons on a US pack
+    category: Market format
+    severity: major
+    check: front_of_pack_eu
+    params: {}
+    why: EU Reference Intake icons use different units and reference amounts, and here they contradict the Nutrition Facts.
+    source: {doc: Company rulebook v3.2, clause: "3.1", quote: "US packs must not carry EU-style front-of-pack Reference Intake icons (kJ, \"Saturates\", \"Salt\")."}
+
+  - id: CO-PP-01
+    title: No hidden objects in the file
+    category: Prepress
+    severity: major
+    check: hidden_content
+    params: {}
+    why: Hidden text can reappear if a cover object moves or overprint settings change, and it pollutes text proofing and accessibility.
+    source: {doc: Company rulebook v3.2, clause: "4.2, 3.2", quote: "No hidden objects: text or graphics covered by other artwork must be deleted before release."}
+
+  - id: CO-PP-02
+    title: Only approved printing inks
+    category: Prepress
+    severity: major
+    check: allowed_inks
+    params: {inks: [Cyan, Magenta, Yellow, Black, PANTONE 268 C]}
+    why: Each extra ink adds a print station and cost, and may not be available at the printer.
+    source: {doc: Company rulebook v3.2, clause: "4.1", quote: "Approved printing inks: Cyan, Magenta, Yellow, Black and PANTONE 268 C (brand purple)."}
+
+  - id: CO-PP-03
+    title: Live text inside the safe area
+    category: Prepress
+    severity: minor
+    check: safe_area
+    params: {}
+    why: Text outside the safe area risks being cut off or cracked at a fold.
+    source: {doc: Company rulebook v3.2, clause: "4.3", quote: "All live text must sit inside the safe area (the \"Artwork panel\" guide), away from cuts and folds."}
+
+  - id: CO-PP-04
+    title: No mandatory text below 6 pt
+    category: Prepress
+    severity: minor
+    check: min_font_pt
+    params: {min_pt: 6.0}
+    why: Very small type smudges or fills in on paperboard.
+    source: {doc: Company rulebook v3.2, clause: "4.4", quote: "No mandatory text smaller than 6 pt."}
+
+  - id: CO-SYM-01
+    title: Recyclable mark present
+    category: Symbols
+    severity: minor
+    check: ai_symbol
+    params: {symbol: "recyclable paperboard / recycling symbol (for example How2Recycle or a recycling loop mark)"}
+    why: Required by the company's sustainability commitments.
+    source: {doc: Company rulebook v3.2, clause: "5.1", quote: "The recyclable paperboard mark must appear on the pack."}
+
+  - id: CO-SYM-02
+    title: Certified Vegan logo on the front panel
+    category: Symbols
+    severity: minor
+    check: ai_symbol
+    params: {symbol: "Certified Vegan (vegan.org) heart-V logo", panel: pdp}
+    why: Required whenever the pack makes a vegan claim.
+    source: {doc: Company rulebook v3.2, clause: "5.2", quote: "If the pack claims vegan, the Certified Vegan (vegan.org) logo must appear on the front panel."}
